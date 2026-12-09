@@ -1,0 +1,69 @@
+# Servo degrees -> ROS radians:
+# q = urdf_zero_rad + direction * radians(servo_deg - servo_zero_deg)
+#
+# The real robot is mechanically at the CAD/URDF zero pose when the SCADA and
+# firmware command HOME [90,120,140,0,0,0]. Therefore HOME must publish six
+# zero joint positions in RViz while Python/INO servo degrees remain unchanged.
+home_pose_deg: [90, 120, 140, 0, 0, 0]
+speed_default: 15
+joints:
+  - scada_key: base
+    label: J1 Base
+    ros_joint: base_joint
+    servo_zero_deg: 90
+    urdf_zero_rad: 0.0
+    direction: 1
+    servo_min_deg: 20
+    servo_max_deg: 160
+    urdf_lower_rad: -1.221730476
+    urdf_upper_rad: 1.221730476
+  - scada_key: shoulder
+    label: J2 Shoulder
+    ros_joint: shoulder_joint
+    servo_zero_deg: 120
+    urdf_zero_rad: 0.0
+    direction: 1
+    servo_min_deg: 15
+    servo_max_deg: 165
+    urdf_lower_rad: -1.832595715
+    urdf_upper_rad: 0.785398163
+  - scada_key: elbow
+    label: J3 Elbow
+    ros_joint: elbow_joint
+    servo_zero_deg: 140
+    urdf_zero_rad: 0.0
+    direction: 1
+    servo_min_deg: 20
+    servo_max_deg: 160
+    urdf_lower_rad: -2.094395102
+    urdf_upper_rad: 0.349065850
+  - scada_key: j4
+    label: J4 Wrist Roll (GPIO26)
+    ros_joint: j4_wrist_roll_joint
+    servo_zero_deg: 0
+    urdf_zero_rad: 0.0
+    direction: 1
+    servo_min_deg: 0
+    servo_max_deg: 150
+    urdf_lower_rad: 0.0
+    urdf_upper_rad: 2.617993878
+  - scada_key: j5
+    label: J5 Wrist Pitch (GPIO27)
+    ros_joint: j5_wrist_pitch_joint
+    servo_zero_deg: 0
+    urdf_zero_rad: 0.0
+    direction: 1
+    servo_min_deg: 0
+    servo_max_deg: 180
+    urdf_lower_rad: 0.0
+    urdf_upper_rad: 3.141592654
+  - scada_key: gripper
+    label: Gripper
+    ros_joint: gripper_joint
+    servo_zero_deg: 0
+    urdf_zero_rad: 0.0
+    direction: 1
+    servo_min_deg: 0
+    servo_max_deg: 40
+    urdf_lower_rad: 0.0
+    urdf_upper_rad: 0.698131701

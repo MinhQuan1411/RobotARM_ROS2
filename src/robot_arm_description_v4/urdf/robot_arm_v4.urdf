@@ -1,0 +1,235 @@
+<?xml version="1.0"?>
+<robot name="arobot_5dof_v4">
+  <!--
+    Arobot V4: 5 DOF + two-sided gripper.
+
+    The zero pose of every URDF joint is the CAD assembly stored in
+    Arobot_corrected(2).step. The real robot reaches this same pose at the
+    operational SCADA/firmware HOME [90, 120, 140, 0, 0, 0] degrees.
+
+    Servo-to-ROS conversion:
+      B -> base_joint            q = radians(B - 90)
+      S -> shoulder_joint        q = radians(S - 120)
+      E -> elbow_joint           q = radians(E - 140)
+      W -> j4_wrist_roll_joint   q = radians(W)
+      R -> j5_wrist_pitch_joint  q = radians(R)
+      G -> gripper_joint         q = radians(G)
+  -->
+
+  <material name="light_graphite">
+    <color rgba="0.47 0.54 0.62 1.0"/>
+  </material>
+  <material name="soft_silver">
+    <color rgba="0.78 0.82 0.86 1.0"/>
+  </material>
+  <material name="clear_blue">
+    <color rgba="0.30 0.58 0.82 1.0"/>
+  </material>
+  <material name="soft_orange">
+    <color rgba="0.93 0.61 0.24 1.0"/>
+  </material>
+  <material name="warm_yellow">
+    <color rgba="0.91 0.75 0.32 1.0"/>
+  </material>
+
+  <link name="base_footprint"/>
+
+  <link name="base_link">
+    <visual>
+      <geometry>
+        <mesh filename="package://robot_arm_description_v4/meshes/base_link.stl"
+              scale="0.001 0.001 0.001"/>
+      </geometry>
+      <material name="light_graphite"/>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="package://robot_arm_description_v4/meshes/base_link.stl"
+              scale="0.001 0.001 0.001"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <link name="waist_link">
+    <visual>
+      <geometry>
+        <mesh filename="package://robot_arm_description_v4/meshes/waist_link.stl"
+              scale="0.001 0.001 0.001"/>
+      </geometry>
+      <material name="soft_silver"/>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="package://robot_arm_description_v4/meshes/waist_link.stl"
+              scale="0.001 0.001 0.001"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <link name="upper_arm_link">
+    <visual>
+      <geometry>
+        <mesh filename="package://robot_arm_description_v4/meshes/upper_arm_link.stl"
+              scale="0.001 0.001 0.001"/>
+      </geometry>
+      <material name="clear_blue"/>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="package://robot_arm_description_v4/meshes/upper_arm_link.stl"
+              scale="0.001 0.001 0.001"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <link name="forearm_link">
+    <visual>
+      <geometry>
+        <mesh filename="package://robot_arm_description_v4/meshes/forearm_link.stl"
+              scale="0.001 0.001 0.001"/>
+      </geometry>
+      <material name="clear_blue"/>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="package://robot_arm_description_v4/meshes/forearm_link.stl"
+              scale="0.001 0.001 0.001"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <link name="wrist_roll_link">
+    <visual>
+      <geometry>
+        <mesh filename="package://robot_arm_description_v4/meshes/j4_wrist_roll_link.stl"
+              scale="0.001 0.001 0.001"/>
+      </geometry>
+      <material name="soft_orange"/>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="package://robot_arm_description_v4/meshes/j4_wrist_roll_link.stl"
+              scale="0.001 0.001 0.001"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <link name="wrist_pitch_link">
+    <visual>
+      <geometry>
+        <mesh filename="package://robot_arm_description_v4/meshes/j5_wrist_pitch_link.stl"
+              scale="0.001 0.001 0.001"/>
+      </geometry>
+      <material name="soft_silver"/>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="package://robot_arm_description_v4/meshes/j5_wrist_pitch_link.stl"
+              scale="0.001 0.001 0.001"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <link name="left_finger_link">
+    <visual>
+      <geometry>
+        <mesh filename="package://robot_arm_description_v4/meshes/left_finger_link.stl"
+              scale="0.001 0.001 0.001"/>
+      </geometry>
+      <material name="warm_yellow"/>
+    </visual>
+  </link>
+
+  <link name="right_finger_link">
+    <visual>
+      <geometry>
+        <mesh filename="package://robot_arm_description_v4/meshes/right_finger_link.stl"
+              scale="0.001 0.001 0.001"/>
+      </geometry>
+      <material name="warm_yellow"/>
+    </visual>
+  </link>
+
+  <!--
+    CAD is Y-up while ROS is Z-up.
+    The 0.0566 m vertical offset puts the lowest base surface exactly at Z=0.
+  -->
+  <joint name="base_mount_joint" type="fixed">
+    <parent link="base_footprint"/>
+    <child link="base_link"/>
+    <origin xyz="0 0 0.056600000" rpy="1.57079632679 0 0"/>
+  </joint>
+
+  <!-- J1: URDF servo zero=90 deg, SCADA HOME=90 deg, range=20..160 deg. -->
+  <joint name="base_joint" type="revolute">
+    <parent link="base_link"/>
+    <child link="waist_link"/>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-1.221730476" upper="1.221730476"
+           effort="10.0" velocity="1.5"/>
+  </joint>
+
+  <!-- J2: URDF zero/SCADA HOME=120 deg, hardware range=15..165 deg. -->
+  <joint name="shoulder_joint" type="revolute">
+    <parent link="waist_link"/>
+    <child link="upper_arm_link"/>
+    <origin xyz="0.012415489 0.039794778 0.006810332" rpy="0 0 0"/>
+    <axis xyz="-0.641985003 0 0.766717194"/>
+    <limit lower="-1.832595715" upper="0.785398163"
+           effort="10.0" velocity="1.5"/>
+  </joint>
+
+  <!-- J3: URDF zero/SCADA HOME=140 deg, hardware range=20..160 deg. -->
+  <joint name="elbow_joint" type="revolute">
+    <parent link="upper_arm_link"/>
+    <child link="forearm_link"/>
+    <origin xyz="-0.084702459 0.046855670 -0.070922772" rpy="0 0 0"/>
+    <axis xyz="-0.641985003 0 0.766717194"/>
+    <limit lower="-2.094395102" upper="0.349065850"
+           effort="8.0" velocity="1.8"/>
+  </joint>
+
+  <!-- J4: physical wrist roll, servo zero/HOME=0 deg, range=0..150 deg. -->
+  <joint name="j4_wrist_roll_joint" type="revolute">
+    <parent link="forearm_link"/>
+    <child link="wrist_roll_link"/>
+    <origin xyz="0.052434472 0.065413384 0.029955159" rpy="0 0 0"/>
+    <axis xyz="0.515590477 0.740128924 0.431712445"/>
+    <limit lower="0" upper="2.617993878"
+           effort="4.0" velocity="2.0"/>
+  </joint>
+
+  <!--
+    J5: physical wrist pitch (up/down), servo zero/HOME=0 deg, range=0..180 deg.
+    Axis follows the actual J5 servo shaft in Arobot_corrected(2).step.
+  -->
+  <joint name="j5_wrist_pitch_joint" type="revolute">
+    <parent link="wrist_roll_link"/>
+    <child link="wrist_pitch_link"/>
+    <origin xyz="0.007572771 -0.001774465 0.020832433" rpy="0 0 0"/>
+    <axis xyz="-0.724596001 -0.095209431 0.682565601"/>
+    <limit lower="0" upper="3.141592654"
+           effort="4.0" velocity="2.0"/>
+  </joint>
+
+  <!-- Gripper: servo zero/HOME=0 deg, range=0..40 deg. -->
+  <joint name="gripper_joint" type="revolute">
+    <parent link="wrist_pitch_link"/>
+    <child link="left_finger_link"/>
+    <origin xyz="0.061448964 0.014815327 0.027613203" rpy="0 0 0"/>
+    <axis xyz="0.251342597 0.944741393 0.210453319"/>
+    <limit lower="0" upper="0.698131701"
+           effort="2.0" velocity="2.0"/>
+  </joint>
+
+  <joint name="right_finger_joint" type="revolute">
+    <parent link="wrist_pitch_link"/>
+    <child link="right_finger_link"/>
+    <origin xyz="0.035710506 0.014821609 0.056267505" rpy="0 0 0"/>
+    <axis xyz="0.251342597 0.944741393 0.210453319"/>
+    <limit lower="-0.698131701" upper="0"
+           effort="2.0" velocity="2.0"/>
+    <mimic joint="gripper_joint" multiplier="-1" offset="0"/>
+  </joint>
+</robot>

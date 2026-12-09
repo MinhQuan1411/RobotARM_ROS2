@@ -1,0 +1,73 @@
+robot_name: arobot_5dof_v4
+source_model: "Arobot_corrected(2).step"
+angle_input_unit: degree
+ros_output_unit: radian
+
+# The real robot reaches the CAD/URDF zero assembly at the operational
+# SCADA/firmware HOME. Python and firmware keep these degree values unchanged.
+urdf_servo_zero_degrees:
+  base: 90
+  shoulder: 120
+  elbow: 140
+  j4_wrist_roll: 0
+  j5_wrist_pitch: 0
+  gripper: 0
+
+# The one operational HOME shared by Streamlit, Modbus and ESP32 firmware.
+scada_home_degrees:
+  base: 90
+  shoulder: 120
+  elbow: 140
+  j4_wrist_roll: 0
+  j5_wrist_pitch: 0
+  gripper: 0
+
+servos:
+  base:
+    label: J1 Base
+    scada_key: base
+    gpio: 19
+    ros_joint: base_joint
+    minimum: 20
+    maximum: 160
+    conversion: "radians(value - 90)"
+  shoulder:
+    label: J2 Shoulder
+    scada_key: shoulder
+    gpio: 12
+    ros_joint: shoulder_joint
+    minimum: 15
+    maximum: 165
+    conversion: "radians(value - 120)"
+  elbow:
+    label: J3 Elbow
+    scada_key: elbow
+    gpio: 14
+    ros_joint: elbow_joint
+    minimum: 20
+    maximum: 160
+    conversion: "radians(value - 140)"
+  j4_wrist_roll:
+    label: J4 Wrist Roll
+    scada_key: j4
+    gpio: 26
+    ros_joint: j4_wrist_roll_joint
+    minimum: 0
+    maximum: 150
+    conversion: "radians(value)"
+  j5_wrist_pitch:
+    label: J5 Wrist Pitch
+    scada_key: j5
+    gpio: 27
+    ros_joint: j5_wrist_pitch_joint
+    minimum: 0
+    maximum: 180
+    conversion: "radians(value)"
+  gripper:
+    label: Gripper
+    scada_key: gripper
+    gpio: 25
+    ros_joint: gripper_joint
+    minimum: 0
+    maximum: 40
+    conversion: "radians(value)"

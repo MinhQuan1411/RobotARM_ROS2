@@ -1,0 +1,30 @@
+source_model: "Arobot_corrected(2).step"
+linear_unit: millimeter
+mesh_count: 49
+urdf_mesh_count: 8
+
+ground_alignment:
+  cad_up_axis: Y
+  ros_up_axis: Z
+  lowest_base_cad_y: -38.163832213
+  j1_center_cad_y: 18.436167787
+  base_mount_ros_z_m: 0.056600000
+  expected_lowest_base_ros_z_m: 0.0
+
+joint_centers_cad_mm:
+  j1: [-19.547501720, 18.436167787, 17.657281213]
+  j2: [-7.132012417, 58.230946120, 24.467612951]
+  j3: [-91.834471630, 105.086616469, -46.455158846]
+  j4: [-39.400000000, 170.500000000, -16.500000000]
+  j5: [-31.827229191, 168.725535299, 4.332432592]
+
+joint_axes_cad:
+  j1: [0.0, 1.0, 0.0]
+  j2: [-0.641985003, 0.0, 0.766717194]
+  j3: [-0.641985003, 0.0, 0.766717194]
+  j4: [0.515590477, 0.740128924, 0.431712445]
+  j5: [-0.724596001, -0.095209431, 0.682565601]
+
+measured_axis_relationships:
+  j3_j4_angle_deg: 90.0
+  j3_j5_angle_deg: 8.692170158

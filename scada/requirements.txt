@@ -1,0 +1,7 @@
+streamlit>=1.37,<2
+pyserial>=3.5,<4
+pymodbus[serial]==3.11.3
+plotly>=5.20,<7
+pandas>=2.0,<3
+python-docx>=1.2,<2
+Pillow>=10,<12

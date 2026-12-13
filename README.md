@@ -13,11 +13,16 @@ Hệ thống có hai giao diện dùng chung một bộ Modbus Master:
 
 ## 🎬 Video demo
 
-### Video ROS 2 – robot thật đồng bộ với mô hình 3D (`Video2.mp4`)
+| Video | Nội dung |
+|---|---|
+| [▶ Video_ROS2.mp4](https://github.com/MinhQuan1411/RobotARM_ROS2/releases/download/v1.0/Video_ROS2.mp4) | Cánh tay robot thật chuyển động đồng bộ với mô hình 3D (digital twin) khi điều khiển từng khớp (39 giây, 10,5 MB) |
+| [▶ Video_RS485.mp4](https://github.com/MinhQuan1411/RobotARM_ROS2/releases/download/v1.0/Video_RS485.mp4) | Điều khiển và giám sát cánh tay qua SCADA Streamlit trực tiếp bằng Modbus RTU RS-485 (82 giây, 22 MB) |
 
-<a href="Video2.mp4"><img src="docs/figures/video_ros2_thumb.jpg" alt="Video demo ROS 2 – cánh tay robot đồng bộ mô hình 3D" width="320"></a>
+Video được lưu ở mục [Releases v1.0](https://github.com/MinhQuan1411/RobotARM_ROS2/releases/tag/v1.0) để repo git không bị nặng.
 
-▶️ **Xem video:** [`Video2.mp4`](Video2.mp4). Bấm vào ảnh hoặc liên kết, rồi chọn *View raw* nếu trình duyệt không tự phát.
+### Video ROS 2 – robot thật đồng bộ với mô hình 3D (`Video_ROS2.mp4`)
+
+<a href="https://github.com/MinhQuan1411/RobotARM_ROS2/releases/download/v1.0/Video_ROS2.mp4"><img src="docs/figures/video_ros2_thumb.jpg" alt="Video demo ROS 2 – cánh tay robot đồng bộ mô hình 3D" width="320"></a>
 
 | Thông số | Giá trị |
 |---|---|
@@ -39,11 +44,9 @@ Hệ thống có hai giao diện dùng chung một bộ Modbus Master:
 - Mô hình 3D dựng từ CAD/URDF khớp với cánh tay thật (**digital twin**): cùng chiều quay, cùng giới hạn khớp và cùng tư thế.
 - Lệnh từ giao diện đi qua chuỗi **ROS 2 → bridge Modbus RTU → RS-485 → ESP32 → servo** như sơ đồ kiến trúc ở trên. Chuyển động được nội suy mượt (cosin, tốc độ chỉnh được).
 
-### Video SCADA RS-485 (`Video1.mp4`)
+### Video SCADA RS-485 (`Video_RS485.mp4`)
 
-`Video1.mp4` (82 giây, 1280×720) là demo phần **SCADA Streamlit trực tiếp qua Modbus RTU** (thư mục `scada/`, chế độ 1): điều khiển 6 khớp, xem bảng trạng thái và biểu đồ PWM / rung SW-420. Mô tả chi tiết theo mốc thời gian có trong repo [Robot-Arm-SCADA-RS485](https://github.com/MinhQuan1411/Robot-Arm-SCADA-RS485#-video-demo).
-
-> Repo đang để **private**: chỉ tài khoản có quyền truy cập mới xem được video.
+[`Video_RS485.mp4`](https://github.com/MinhQuan1411/RobotARM_ROS2/releases/download/v1.0/Video_RS485.mp4) (82 giây, 1280×720) là demo phần **SCADA Streamlit trực tiếp qua Modbus RTU** (thư mục `scada/`, chế độ 1): điều khiển 6 khớp, xem bảng trạng thái và biểu đồ PWM / rung SW-420. Mô tả chi tiết theo mốc thời gian có trong repo [Robot-Arm-SCADA-RS485](https://github.com/MinhQuan1411/Robot-Arm-SCADA-RS485#-video-demo).
 
 ## Tính năng
 

@@ -11,6 +11,40 @@ Hệ thống có hai giao diện dùng chung một bộ Modbus Master:
 
 ![Kiến trúc hệ thống](docs/figures/fig1_kien_truc.png)
 
+## 🎬 Video demo
+
+### Video ROS 2 – robot thật đồng bộ với mô hình 3D (`Video2.mp4`)
+
+<a href="Video2.mp4"><img src="docs/figures/video_ros2_thumb.jpg" alt="Video demo ROS 2 – cánh tay robot đồng bộ mô hình 3D" width="320"></a>
+
+▶️ **Xem video:** [`Video2.mp4`](Video2.mp4). Bấm vào ảnh hoặc liên kết, rồi chọn *View raw* nếu trình duyệt không tự phát.
+
+| Thông số | Giá trị |
+|---|---|
+| Thời lượng | 39 giây |
+| Độ phân giải | 720 × 1280 (quay dọc), 30 fps |
+| Dung lượng | 10,5 MB |
+| Bối cảnh | Laptop chạy giao diện web điều khiển (Streamlit) gồm bảng điều khiển bên trái và **mô hình 3D của cánh tay** bên phải; phía sau là cánh tay robot thật, ESP32 và module RS-485 |
+
+**Nội dung theo mốc thời gian**
+
+| Thời điểm | Diễn biến |
+|---|---|
+| 0:00 – 0:07 | Giới thiệu giao diện, gồm các mục **Vị trí hiện tại**, **Tốc độ di chuyển mượt** (thanh trượt độ mượt) và **Điều khiển từng khớp tự do** (Base, Shoulder, Elbow, Wrist Roll, Wrist Pitch, Gripper). Mô hình 3D hiển thị tư thế hiện tại của robot. |
+| 0:07 – 0:21 | Thay đổi góc **đế, vai và khuỷu**. Mô hình 3D và cánh tay thật cùng quay, nâng và hạ theo cùng một tư thế. |
+| 0:21 – 0:32 | Điều khiển **cổ tay (roll/pitch)** và **mở/đóng tay gắp**. Tay gắp thật mở ra và khép lại đúng như mô hình. |
+| 0:32 – 0:39 | Đưa robot về tư thế dựng đứng. Mô hình 3D và robot thật kết thúc ở cùng một tư thế. |
+
+**Video chứng minh:**
+- Mô hình 3D dựng từ CAD/URDF khớp với cánh tay thật (**digital twin**): cùng chiều quay, cùng giới hạn khớp và cùng tư thế.
+- Lệnh từ giao diện đi qua chuỗi **ROS 2 → bridge Modbus RTU → RS-485 → ESP32 → servo** như sơ đồ kiến trúc ở trên. Chuyển động được nội suy mượt (cosin, tốc độ chỉnh được).
+
+### Video SCADA RS-485 (`Video1.mp4`)
+
+`Video1.mp4` (82 giây, 1280×720) là demo phần **SCADA Streamlit trực tiếp qua Modbus RTU** (thư mục `scada/`, chế độ 1): điều khiển 6 khớp, xem bảng trạng thái và biểu đồ PWM / rung SW-420. Mô tả chi tiết theo mốc thời gian có trong repo [Robot-Arm-SCADA-RS485](https://github.com/MinhQuan1411/Robot-Arm-SCADA-RS485#-video-demo).
+
+> Repo đang để **private**: chỉ tài khoản có quyền truy cập mới xem được video.
+
 ## Tính năng
 
 - 6 kênh servo 50 Hz, giới hạn an toàn từng khớp, tư thế **HOME `[90, 120, 140, 0, 0, 0]`**.

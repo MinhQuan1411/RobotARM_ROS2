@@ -11,6 +11,15 @@ Hệ thống có hai giao diện dùng chung một bộ Modbus Master:
 
 ![Kiến trúc hệ thống](docs/figures/fig1_kien_truc.png)
 
+## 👥 Sinh viên thực hiện
+
+| STT | Họ và tên |
+|:-:|---|
+| 1 | Lại Đỗ Minh Quân |
+| 2 | Nguyễn Vũ Thanh |
+| 3 | Hồ Ấn Triệu |
+| 4 | Nguyễn Thị Thủy Tiên |
+
 ## 🎬 Video demo
 
 | Video | Nội dung |
@@ -213,6 +222,32 @@ cd src/robot_arm_modbus_bridge && python3 -m pytest -q test      # 5 test: quy �
 | Robot tự HOLD | Mất truyền thông > 2 s: kiểm tra dây, chu kỳ poll |
 | RViz thấy robot nằm ngang | Fixed Frame phải là `base_footprint` |
 | ESP32 khởi động lại khi chạy | Sụt áp do servo: dùng nguồn servo riêng, chung GND |
+
+## ⚠️ Nhược điểm
+
+- Servo vòng hở: góc hiển thị là góc lệnh đã nội suy, không phải góc đo thật; robot bị kẹt thì phần mềm không biết.
+- Chỉ một chương trình được mở cổng RS-485: phải tắt SCADA trực tiếp trước khi chạy bridge ROS 2.
+- ROS 2 chạy trong WSL2 cần chuyển cổng USB (usbipd) thủ công; dễ mất kết nối khi rút cắm.
+- Báo cáo IEEE trong `docs/` còn chỗ giữ chỗ tác giả, đơn vị và số đo thực tế.
+- Mô hình 3D/digital twin trong video demo chưa được đưa vào repo.
+
+## 🔐 Lỗ hổng còn tồn tại & hướng khắc phục (dành cho người tải về sử dụng)
+
+> Đánh giá tĩnh mã nguồn ngày 13/12/2026. Dự án phục vụ **học tập**, chưa được kiểm thử bảo mật để dùng trong môi trường thật. Nếu tải về sử dụng, hãy đọc bảng dưới và khắc phục các mục 🔴 trước khi triển khai.
+
+| # | Lỗ hổng | Vị trí | Mức | Rủi ro | Cách khắc phục |
+|:-:|---|---|:-:|---|---|
+| 1 | ROS 2 DDS không bật bảo mật (SROS2), `ROS_DOMAIN_ID` mặc định | `src/robot_arm_modbus_bridge` (`/joint_commands`, `/robot/home`, `/robot/hold`) | 🔴 Cao | Máy bất kỳ chạy ROS 2 cùng mạng và cùng domain có thể publish lệnh khớp hoặc gọi service điều khiển robot thật | Đặt `ROS_LOCALHOST_ONLY=1` (ROS 2 Humble) và `ROS_DOMAIN_ID` riêng; dùng SROS2 khi cần chạy qua mạng |
+| 2 | Giao diện SCADA / Streamlit ROS không có đăng nhập | `scada/app.py`, `src/robot_arm_modbus_bridge/streamlit_app.py` | 🔴 Cao | Ai cùng mạng LAN mở được giao diện là điều khiển được cánh tay | Chạy Streamlit với `--server.address 127.0.0.1` |
+| 3 | Modbus RTU không xác thực, E-STOP chỉ là phần mềm | `scada/modbus_manager.py` ⇄ `firmware/Code_Robot_SCADA` | 🔴 Cao | Treo máy tính hoặc thiết bị lạ trên bus RS-485 → robot không dừng được bằng phần mềm | Lắp E-STOP phần cứng cắt nguồn servo; giữ bus RS-485 nội bộ (firmware đã có watchdog 2 s → HOLD) |
+| 4 | `unsafe_allow_html=True` | `scada/app.py`, `streamlit_app.py` | 🟡 Thấp | Hiện chỉ HTML tĩnh; chèn dữ liệu động vào HTML sẽ có nguy cơ chèn mã | Không đưa dữ liệu từ thiết bị/log vào khối HTML |
+| 5 | Thư viện chỉ giới hạn theo khoảng phiên bản (`>=…,<…`) | `scada/requirements.txt`, `src/robot_arm_modbus_bridge/requirements-streamlit.txt` | 🟡 Thấp | Bản vá nhỏ mới phát hành có thể đổi hành vi; không tái lập chính xác môi trường đã kiểm thử | Tạo môi trường ảo (`python -m venv .venv`), cài rồi `pip freeze > requirements.lock`; kiểm tra bằng `pip-audit` |
+
+### ✅ Checklist trước khi chạy
+
+- [ ] `export ROS_LOCALHOST_ONLY=1` (hoặc domain ID riêng) trước khi `ros2 launch`.
+- [ ] Chạy Streamlit ở `127.0.0.1`.
+- [ ] Lắp E-STOP phần cứng, dọn vùng quét trước khi gửi HOME/tư thế mới.
 
 ## Giấy phép
 

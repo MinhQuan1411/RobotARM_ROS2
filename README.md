@@ -13,12 +13,12 @@ Hệ thống có hai giao diện dùng chung một bộ Modbus Master:
 
 ## 👥 Sinh viên thực hiện
 
-| STT | Họ và tên |
-|:-:|---|
-| 1 | Lại Đỗ Minh Quân |
-| 2 | Nguyễn Vũ Thanh |
-| 3 | Hồ Ấn Triệu |
-| 4 | Nguyễn Thị Thủy Tiên |
+| STT | Họ và tên | GitHub |
+|:-:|---|---|
+| 1 | Lại Đỗ Minh Quân | [@MinhQuan1411](https://github.com/MinhQuan1411) |
+| 2 | Nguyễn Vũ Thanh | [@JustStarbon112](https://github.com/JustStarbon112) |
+| 3 | Hồ Ấn Triệu | [@HoAnTrieu](https://github.com/HoAnTrieu) |
+| 4 | Nguyễn Thị Thủy Tiên | [@ohgum998-max](https://github.com/ohgum998-max) |
 
 ## 🎬 Video demo
 
@@ -56,6 +56,55 @@ Video được lưu ở mục [Releases v1.0](https://github.com/MinhQuan1411/Ro
 ### Video SCADA RS-485 (`Video_RS485.mp4`)
 
 [`Video_RS485.mp4`](https://github.com/MinhQuan1411/RobotARM_ROS2/releases/download/v1.0/Video_RS485.mp4) (82 giây, 1280×720) là demo phần **SCADA Streamlit trực tiếp qua Modbus RTU** (thư mục `scada/`, chế độ 1): điều khiển 6 khớp, xem bảng trạng thái và biểu đồ PWM / rung SW-420. Mô tả chi tiết theo mốc thời gian có trong repo [Robot-Arm-SCADA-RS485](https://github.com/MinhQuan1411/Robot-Arm-SCADA-RS485#-video-demo).
+
+## 🧩 Sơ đồ khối hệ thống
+
+```mermaid
+flowchart LR
+    subgraph WIN["🪟 Windows – Chế độ 1"]
+        SC["🖥️ SCADA Streamlit<br/>scada/app.py"]
+    end
+    subgraph WSL["🐧 WSL2 · ROS 2 Humble – Chế độ 2, 3"]
+        STR["🖥️ Streamlit ROS<br/>streamlit_app.py"]
+        BR["🔌 modbus_bridge<br/>độ servo ⇄ radian"]
+        RV["🧊 RViz2<br/>URDF 8 khâu + mimic"]
+    end
+    subgraph BUS["📡 Modbus RTU · RS-485 · 115200 8N1"]
+        USB["USB–RS485"]
+        XY["XY-485 tự đảo chiều"]
+    end
+    subgraph ESPG["🎛️ ESP32 · Slave ID 1"]
+        FW["Firmware<br/>nội suy cosin · watchdog 2 s → HOLD"]
+    end
+    SERVO["⚙️ 6 servo · 50 Hz<br/>J1–J5 + Gripper"]
+    VIB["📳 2 × SW-420<br/>GPIO32 / 33"]
+    STR -->|"/joint_commands<br/>/robot/home · hold · clear_alarms"| BR
+    BR -->|"/joint_states · /robot/status<br/>/robot/telemetry · /robot/pwm"| RV
+    BR -->|"FC16 ghi HR0–HR8<br/>FC04 đọc IR0–IR36"| USB
+    SC -.->|"trực tiếp, khi tắt bridge"| USB
+    USB <--> XY
+    XY <-->|"UART2 RX16 / TX17"| FW
+    FW --> SERVO
+    VIB --> FW
+
+    classDef input fill:#E3F2FD,stroke:#1E88E5,stroke-width:2px,color:#0D47A1
+    classDef ctrl fill:#E8F5E9,stroke:#43A047,stroke-width:2px,color:#1B5E20
+    classDef comm fill:#FFF8E1,stroke:#F9A825,stroke-width:2px,color:#E65100
+    classDef proc fill:#EDE7F6,stroke:#5E35B1,stroke-width:2px,color:#311B92
+    classDef store fill:#E0F7FA,stroke:#00ACC1,stroke-width:2px,color:#006064
+    classDef out fill:#FFEBEE,stroke:#E53935,stroke-width:2px,color:#B71C1C
+    class SC,STR,BR,RV proc
+    class USB,XY comm
+    class FW ctrl
+    class SERVO out
+    class VIB input
+    style WIN fill:#F8FAFC,stroke:#94A3B8,stroke-width:1px,stroke-dasharray:5 3,color:#334155
+    style WSL fill:#F8FAFC,stroke:#94A3B8,stroke-width:1px,stroke-dasharray:5 3,color:#334155
+    style BUS fill:#F8FAFC,stroke:#94A3B8,stroke-width:1px,stroke-dasharray:5 3,color:#334155
+    style ESPG fill:#F8FAFC,stroke:#94A3B8,stroke-width:1px,stroke-dasharray:5 3,color:#334155
+```
+
+<sub>🟦 Đầu vào / cảm biến · 🟩 Vi điều khiển / bộ điều khiển · 🟨 Truyền thông · 🟪 Xử lý / AI · 🩵 Lưu trữ / Cloud · 🟥 Đầu ra / cơ cấu chấp hành</sub>
 
 ## Tính năng
 
